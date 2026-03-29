@@ -1,23 +1,21 @@
-# Почему используется SecurityFilterChain
+# Безопасные методы
 
-В задании указано реализовать класс-наследник `WebSecurityConfigurerAdapter`, но в данном проекте используется Spring Boot `4.0.5`.
+В проекте реализована безопасность на уровне методов с использованием:
 
-В этой версии Spring Security класс `WebSecurityConfigurerAdapter` уже удалён и больше не используется. Вместо него применяется современный способ настройки безопасности через `SecurityFilterChain`.
+- `@Secured`
+- `@RolesAllowed`
+- `@PreAuthorize`
 
-Поэтому в проекте реализована конфигурация безопасности через `SecurityFilterChain`, так как это актуальный и поддерживаемый подход для используемой версии Spring Boot.
+## Пользователи
 
-## Доступ к endpoint
+- `reader / password` — роль `READ`
+- `writer / password` — роль `WRITE`
+- `deleter / password` — роль `DELETE`
+- `manager / password` — роли `WRITE`, `DELETE`
 
-- без авторизации доступен `GET /api/users`
-- с авторизацией доступны:
-  `GET /api/users/{id}`,
-  `GET /api/users/search/by-name`,
-  `GET /api/users/search/by-age`,
-  `POST /api/users`,
-  `PUT /api/users/{id}`,
-  `DELETE /api/users/{id}`
+## Методы
 
-## Данные для входа
-
-- username: `user`
-- password: `password`
+- `GET /api/method-security/read` — доступ только для роли `READ` через `@Secured`
+- `GET /api/method-security/write` — доступ только для роли `WRITE` через `@RolesAllowed`
+- `GET /api/method-security/manage` — доступ для ролей `WRITE` или `DELETE` через `@PreAuthorize`
+- `GET /api/method-security/profile?username=...` — доступ только если параметр `username` совпадает с именем текущего пользователя
