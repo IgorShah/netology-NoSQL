@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Ivan Ivanov",
+    "email": "ivan.ivanov@example.com",
+    "age": 25
+  },
+  {
+    "name": "Anna Petrova",
+    "email": "anna.petrova@example.com",
+    "age": 31
+  },
+  {
+    "name": "Petr Sidorov",
+    "email": "petr.sidorov@example.com",
+    "age": 28
+  },
+  {
+    "name": "Elena Smirnova",
+    "email": "elena.smirnova@example.com",
+    "age": 22
+  }
+]
